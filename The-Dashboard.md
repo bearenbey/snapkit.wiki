@@ -4,20 +4,32 @@ Run `snapkit` with no arguments. Everything the commands do is here, on one
 screen, against the register you already have.
 
 ```text
-╭──────────────────────────────────────────────────────────────────────────────────╮
-│ ◆ SNAPKIT   ▪ 25 registered  ● 22 current  ▲ 2 behind  ◐ 1 in flight              │
-╰──────────────────────────────────────────────────────────────────────────────────╯
-╭──────────── registered  1-6 of 25 ─────────────╮╭────────── inspector ───────────╮
-│     NAME        BUILT      UPSTREAM  STATUS    ││ floorp                         │
-│     btop        1.4.7      1.4.7     ● up to…  ││ ▲ UPDATE AVAILABLE             │
-│     emacs       31.1       31.1      ● up to…  ││                                │
-│ ▸   floorp      12.17.0    12.17.1   ▲ UPDATE  ││ 12.17.0  →  12.17.1            │
-│     helium      0.16.1.1   0.16.1.1  ● up to…  ││                                │
-│     mpv         0.41.0     0.41.0    ████▊░░░  ││ built    12.17.0               │
-│     nvim        0.12.5     0.12.5    ● up to…  ││ kind     archive               │
+  ◆  S N A P K I T   █████████░░░░░░░░░░░░░░   25 registered   ● 22   ▲ 2   ◐ 1
+  ──────────────────────────────────────────────────────────────────────────────
+╭─ registered  1-6 of 25 ────────────────────────╮╭─ inspector ────────────────────╮
+│    NAME         BUILT      UPSTREAM  STATUS    ││ floorp                         │
+│ ▏  btop         1.4.7      ·         ● up to…  ││ ▲ update                       │
+│ ▏  emacs        31.1       ·         ● up to…  ││                                │
+│ ▌  floorp       12.17.0    → 12.17.1 ▲ update  ││ 12.17.0  →  12.17.1            │
+│ ▏  helium       0.16.1.1   ·         ● up to…  ││                                │
+│ ▏  mpv          0.41.0     ·         ████▊░░░  ││ built    12.17.0               │
+│ ▏  nvim         0.12.5     ·         ● up to…  ││ kind     archive               │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────╯
-  [↑↓] move  [n] new or find  [r] recheck  [u] update  [b] build  [q] quit
+  ↑↓ move    n new or find    r recheck    u update    b build    ? keys    q quit
 ```
+
+Three things the screen is doing that are worth naming.
+
+The bar beside the wordmark is the whole register in one line, a segment per
+state, so the shape of it says how much is current, how much is behind and
+how much has not been checked without reading a single row.
+
+The colour down the left is the state of every row at once. The bright block
+is where the cursor is.
+
+The UPSTREAM column is empty when upstream has nothing to say. A column that
+repeats the version next to it is a column of noise, so it only fills in when
+there is a move to make, and then it shows the move rather than the number.
 
 Whatever the cursor is on is described beside the list, so reading the
 register is moving the cursor rather than opening and closing records.
@@ -43,7 +55,7 @@ section. The short version:
 | `t` | say where the selected snap's releases are looked for |
 | `d` | forget the selected snap, after asking |
 | `l` | the activity log, full screen and scrollable |
-| `enter` | the record in full |
+| `enter` | the record, with the recipe under it scrolling |
 | `?` | this list, on screen |
 | `q` | quit, and during a build, stop it |
 | `escape` | not this. During a build it stops it; on its own it does nothing |
@@ -114,6 +126,10 @@ The pane holds the last 400 lines and shows six of them, so a build's output
 goes past faster than anyone can read it. `l` opens that log full screen,
 with `↑` `↓`, `PgUp` `PgDn`, `home` for the oldest and `G` for the newest, so
 the error that scrolled away is still there afterwards.
+
+`enter` scrolls the same way. A record is its fields and then its whole
+`snapcraft.yaml`, which is taller than any terminal, so the fields stay put
+at the top and the recipe moves under them.
 
 When it is done:
 
