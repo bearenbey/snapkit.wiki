@@ -65,16 +65,12 @@ the clone URL, or a link to a release page.
 | `--force` | update, track | redo a project already current; write down an upstream that did not resolve |
 | `--yes` | remove | do not ask first |
 | `--plain` | any | never take over the terminal, even on a tty |
+| `--destructive-mode` | anything that builds | let snapcraft build on this host rather than in a container |
 | `-h`, `--help` | any | this, roughly |
 
-A flag snapkit does not know is an error rather than something passed
-through, so snapcraft's own flags are not reachable from `snapkit build`. To
-build with one, run snapcraft yourself in the project directory:
-
-```sh
-cd ~/.local/share/snapkit/projects/btop
-snapcraft pack --destructive-mode
-```
+`--destructive-mode` is handed to snapcraft wherever snapkit runs it, a
+project that drives snapcraft from its own `pack.py` included. Any other flag
+snapkit does not know is an error rather than something passed through.
 
 ## Aliases
 

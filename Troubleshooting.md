@@ -18,8 +18,14 @@ warning: LXD is not answering, and it is snapcraft's default backend:
            sudo usermod -aG lxd "$USER"   # then: newgrp lxd
 ```
 
-A warning rather than a refusal, because `--destructive-mode` is a real answer
-and you may have meant it.
+A warning rather than a refusal, because building on the host is a real answer
+and you may have meant it:
+
+```sh
+snapkit build btop --destructive-mode
+```
+
+It is faster and it leaves its mess in your shell.
 
 ## The build container is wedged
 

@@ -6,7 +6,7 @@
 ```
 
 No framework and no dependencies beyond the tool's own, so it runs anywhere
-the tool does. 140 checks at the time of writing, and the run says which of
+the tool does. 142 checks at the time of writing, and the run says which of
 them failed rather than only how many.
 
 ## How it is put together
@@ -89,6 +89,9 @@ found:
   the key the legend advertises as "get db" moved the cursor and nothing else.
   The test now presses every letter the legend advertises and checks it reaches
   what it says
+- `snapkit import` ran and was in no version of the usage text, so the tool's
+  own `--help` could not lead you to it. The usage text is checked against the
+  command table now, the way `track kinds` is checked against the shapes
 
 ## Writing one
 

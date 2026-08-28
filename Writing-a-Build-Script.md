@@ -64,7 +64,10 @@ when the build was started from there.
 | `project.check_version(found, what)` | refuse to pack a payload that is not the version the recipe claims |
 
 **Running things.** `run` raises on a non-zero exit unless you pass
-`check=False`, and its output goes wherever the reporter is.
+`check=False`, and its output goes wherever the reporter is. A command that
+starts with `snapcraft` also picks up whatever flags snapkit itself was given
+for it, so `snapkit build <name> --destructive-mode` reaches a project that
+runs snapcraft from here.
 
 ```python
 project.run("snapcraft", "pack")
