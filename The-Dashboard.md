@@ -1,0 +1,129 @@
+# The Dashboard
+
+Run `snapkit` with no arguments. Everything the commands do is here, on one
+screen, against the register you already have.
+
+```text
+╭──────────────────────────────────────────────────────────────────────────────────╮
+│ ◆ SNAPKIT   ▪ 25 registered  ● 22 current  ▲ 2 behind  ◐ 1 in flight              │
+╰──────────────────────────────────────────────────────────────────────────────────╯
+╭──────────── registered  1-6 of 25 ─────────────╮╭────────── inspector ───────────╮
+│     NAME        BUILT      UPSTREAM  STATUS    ││ floorp                         │
+│     btop        1.4.7      1.4.7     ● up to…  ││ ▲ UPDATE AVAILABLE             │
+│     emacs       31.1       31.1      ● up to…  ││                                │
+│ ▸   floorp      12.17.0    12.17.1   ▲ UPDATE  ││ 12.17.0  →  12.17.1            │
+│     helium      0.16.1.1   0.16.1.1  ● up to…  ││                                │
+│     mpv         0.41.0     0.41.0    ████▊░░░  ││ built    12.17.0               │
+│     nvim        0.12.5     0.12.5    ● up to…  ││ kind     archive               │
+╰────────────────────────────────────────────────╯╰────────────────────────────────╯
+  [↑↓] move  [n] new or find  [r] recheck  [u] update  [b] build  [q] quit
+```
+
+Whatever the cursor is on is described beside the list, so reading the
+register is moving the cursor rather than opening and closing records.
+
+## The keys
+
+| key | what it does |
+| --- | --- |
+| `↑` `↓`, `j` `k` | move |
+| `PgUp` `PgDn` | a screenful |
+| `Home`, `G` | the top, the bottom |
+| `n` | the one box: find something registered, or add something new |
+| `r` | recheck every snap against its upstream |
+| `u` | update the selected snap and rebuild it |
+| `b` | build the selected snap |
+| `g` | read the [shared database](The-Shared-Database) and offer what is not registered here |
+| `t` | say where the selected snap's releases are looked for |
+| `d` | forget the selected snap, after asking |
+| `enter` | the record in full |
+| `q` | quit, and during a build, stop it |
+| `escape` | not this. During a build it stops it; on its own it does nothing |
+
+`q` is the only thing that quits. Escape means "not this", and at the top
+level there is nothing to leave.
+
+## The one box
+
+`n` opens a box that is both search and address bar. It matches what you have
+already packaged as you type, highlighting the part that matched, and only
+goes upstream for something it does not recognise.
+
+```text
+▸ find or add  monitor
+  ▸ btop                1.4.7             aristocratos/btop
+  enter builds the highlighted one from the register -- no download, no lookup
+```
+
+So the second time round a snap is a name rather than a URL, and building
+something you already have costs no network at all.
+
+## Building
+
+`b` builds without the dashboard going anywhere. A snapcraft build is ten
+minutes of output in most cases, and it goes into the log pane a line at a
+time rather than onto the terminal, so the list, the inspector and the status
+line keep working throughout.
+
+The output is read as bytes rather than text on purpose. Python's universal
+newlines split on the `\r` that a progress bar redraws itself with, which
+turned every frame of every bar into its own line and buried everything else.
+
+`q` or Escape during a build cancels it, and cancelling kills the build
+rather than waiting for it to finish.
+
+When it is done:
+
+```text
+╭─────────────────────────────── install ────────────────────────────────╮
+│ install btop_1.4.7_amd64.snap?  it is not signed, so this installs     │
+│ with --dangerous.  [y/N]                                               │
+╰────────────────────────────────────────────────────────────────────────╯
+```
+
+`y` installs it, anything else does not, and no is the default. Installing is
+the one thing here that needs root, so this is the one place that asks for
+it: the dashboard steps aside for `sudo snap install --dangerous`, you type
+your password on a real terminal, and it comes back when the install is done.
+`--classic` is added when the recipe asks for classic confinement.
+
+While the question is up every other key is ignored, so an arrow key cannot
+answer it by accident. Nothing is installed without being asked, and a build
+that is not installed is still a build: the `.snap` is in the project
+directory either way.
+
+## Tracking, from here
+
+`t` opens the box that says where a snap's releases come from, seeded with
+what it tracks now, so changing one word is one word rather than all of them:
+
+```text
+╭─────────────────────────────────── track ────────────────────────────────────╮
+│ ▸ sublime-text  apt base=https://download.sublimetext.com package=sublime-te…│
+│   apt base= package=                       the newest amd64 stanza in an apt…│
+│   index url= pattern= asset=               the newest version named in a lis…│
+│   redirect url= pattern= asset= download=  the version in the URL a download…│
+│   tag-archive repo= asset= download=       a GitHub tag, for a project that …│
+│   local                                    the newest package file sitting i…│
+│   repo owner/name                          the releases of a github repository│
+│   none                                     stop checking it against anything │
+╰──────────────────────────────────────────────────────────────────────────────╯
+```
+
+It takes the same words `snapkit track` does and refuses the same way: the
+setting is resolved before it is written down, and one that resolves to
+nothing leaves the record exactly as it was. The list of kinds is built from
+the shapes themselves, so a new one cannot be added and go unmentioned here.
+[Tracking Upstreams](Tracking-Upstreams) is the whole of it.
+
+## Narrow terminals
+
+On a terminal too narrow for two panes the inspector goes and the list takes
+the width back, along with the columns the inspector had been showing. The
+columns that fit are the columns that are drawn, and the key legend shortens
+before it would run off the end.
+
+## Not having it
+
+`--plain` keeps the dashboard from opening, on any command, even on a tty.
+Every command works without it; the dashboard is a front end, not the tool.
