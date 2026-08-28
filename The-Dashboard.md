@@ -24,24 +24,57 @@ register is moving the cursor rather than opening and closing records.
 
 ## The keys
 
+`?` puts the whole list on screen, which is the answer to the rest of this
+section. The short version:
+
 | key | what it does |
 | --- | --- |
 | `↑` `↓`, `j` `k` | move |
 | `PgUp` `PgDn` | a screenful |
 | `Home`, `G` | the top, the bottom |
+| `/` | narrow the list to what you type. Escape clears it |
+| `s` | order by the register, or by what needs doing |
 | `n` | the one box: find something registered, or add something new |
 | `r` | recheck every snap against its upstream |
 | `u` | update the selected snap and rebuild it |
+| `U` | update everything a check found behind |
 | `b` | build the selected snap |
 | `g` | read the [shared database](The-Shared-Database) and offer what is not registered here |
 | `t` | say where the selected snap's releases are looked for |
 | `d` | forget the selected snap, after asking |
+| `l` | the activity log, full screen and scrollable |
 | `enter` | the record in full |
+| `?` | this list, on screen |
 | `q` | quit, and during a build, stop it |
 | `escape` | not this. During a build it stops it; on its own it does nothing |
 
 `q` is the only thing that quits. Escape means "not this", and at the top
 level there is nothing to leave.
+
+The footer shows as many of these as the terminal is wide enough for, and
+shortens rather than running off the end, so `?` is the one that is always
+there.
+
+## Checking
+
+`r` asks every upstream what it has now, eight at a time. Twenty-five
+upstreams answered one after another took 29 seconds; asked together they
+take a few. The dashboard runs a check for you when it opens, so this is
+most of what "opening the dashboard" used to cost.
+
+## Filtering and ordering
+
+`/` narrows the list as you type, over the name, the repository, the summary
+and the kind, so `/brow` finds the browsers however they are named. Escape
+clears it, enter keeps it and closes the box.
+
+A filter narrows what you are looking at and nothing else. `r` still checks
+the whole register and `U` still updates everything behind, including rows
+the filter is hiding, and the count in the masthead is always the register.
+
+`s` swaps between the order the register is in and one that puts what needs
+doing first: behind, then failed, then unreachable, then untracked, then the
+rest.
 
 ## The one box
 
@@ -60,6 +93,11 @@ something you already have costs no network at all.
 
 ## Building
 
+`U` updates everything a check found behind, one after another, behind a
+single confirmation. Each one is updated and built, and rather than asking
+about installing after every snap, it asks once at the end about all of them
+together.
+
 `b` builds without the dashboard going anywhere. A snapcraft build is ten
 minutes of output in most cases, and it goes into the log pane a line at a
 time rather than onto the terminal, so the list, the inspector and the status
@@ -71,6 +109,11 @@ turned every frame of every bar into its own line and buried everything else.
 
 `q` or Escape during a build cancels it, and cancelling kills the build
 rather than waiting for it to finish.
+
+The pane holds the last 400 lines and shows six of them, so a build's output
+goes past faster than anyone can read it. `l` opens that log full screen,
+with `↑` `↓`, `PgUp` `PgDn`, `home` for the oldest and `G` for the newest, so
+the error that scrolled away is still there afterwards.
 
 When it is done:
 
