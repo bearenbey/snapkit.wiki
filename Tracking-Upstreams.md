@@ -116,6 +116,10 @@ give.
 `--force` is for the case where the endpoint is down rather than the setting
 wrong, and it says in the output that it did that.
 
+Resolving is bounded at fifteen seconds, like a check, so an endpoint that
+never answers is a refusal rather than a hang. The record is left as it was
+either way.
+
 ## Checking
 
 ```console

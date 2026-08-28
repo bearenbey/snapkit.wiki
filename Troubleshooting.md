@@ -93,6 +93,18 @@ there was nothing to check.
 
 ## An upstream will not answer
 
+A check is bounded at fifteen seconds, however many requests it turns into,
+and an upstream that cannot answer inside that is reported rather than waited
+for:
+
+```
+NAME     BUILT   UPSTREAM  STATUS
+demo     1.0     ?         https://example.invalid/releases/: timed out
+```
+
+Since checks run eight at a time, one dead host costs the whole run fifteen
+seconds at worst, not fifteen per snap.
+
 ```
 NAME     BUILT   UPSTREAM  STATUS
 emacs    31.1    ?         https://ftp.gnu.org/gnu/emacs/: Connection reset by peer
