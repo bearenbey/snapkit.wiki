@@ -6,7 +6,7 @@
 ```
 
 No framework and no dependencies beyond the tool's own, so it runs anywhere
-the tool does. 146 checks at the time of writing, and the run says which of
+the tool does. 147 checks at the time of writing, and the run says which of
 them failed rather than only how many.
 
 ## How it is put together
