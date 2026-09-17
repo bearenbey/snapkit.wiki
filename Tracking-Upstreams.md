@@ -1,13 +1,13 @@
 # Tracking Upstreams
 
-A GitHub release is the common case, not the only one. Of the 25 projects in
-the [shared database](The-Shared-Database), six are not a release at all:
-Signal, Sublime Text and Unity Hub publish into apt repositories of their
-own; Emacs and ffmpeg publish a directory listing of every version there has
-ever been; Discord answers a download endpoint with a redirect and puts the
-version in the path it redirects to. Two more do use GitHub but attach no
-source tarball, so what there is to fetch is the archive GitHub rolls from a
-tag.
+A GitHub release is the common case, not the only one. Of the 30 projects in
+the [shared database](The-Shared-Database), eight are not a release at all:
+Signal, Sublime Text, Unity Hub and Waterfox publish into apt repositories of
+their own; Emacs and ffmpeg publish a directory listing of every version there
+has ever been; Discord and Mozilla, for Firefox ESR, answer a download
+endpoint with a redirect and put the version in the path it redirects to. Two
+more do use GitHub but attach no source tarball, so what there is to fetch is
+the archive GitHub rolls from a tag.
 
 `snapkit track` says which of those a snap is, and what to read.
 
